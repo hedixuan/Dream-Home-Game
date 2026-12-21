@@ -1,5 +1,5 @@
 import { app, BrowserWindow, dialog, ipcMain } from "electron";
-import { copyFile, mkdir, readFile, stat, unlink, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -28,7 +28,7 @@ app.whenReady().then(async()=>{
   await writeFile(manifestPath(),JSON.stringify(current,null,2),"utf8");return added;
  });
  ipcMain.handle("library:readAsset",async(_event,id:string)=>{const safeId=z.string().uuid().parse(id);const item=(await readLibrary()).find(x=>x.id===safeId);if(!item)throw new Error("Asset not found");const bytes=await readFile(path.join(assetRoot(),item.fileName));return {mimeType:item.mimeType,base64:bytes.toString("base64")};});
- ipcMain.handle("library:remove",async(_event,id:string)=>{const safeId=z.string().uuid().parse(id);const current=await readLibrary();const target=current.find(x=>x.id===safeId);const items=current.filter(x=>x.id!==safeId);if(target)await unlink(path.join(assetRoot(),target.fileName)).catch(()=>undefined);await writeFile(manifestPath(),JSON.stringify(items,null,2),"utf8");return items;});
+ ipcMain.handle("library:remove",async(_event,id:string)=>{const safeId=z.string().uuid().parse(id);const items=(await readLibrary()).filter(x=>x.id!==safeId);await writeFile(manifestPath(),JSON.stringify(items,null,2),"utf8");return items;});
  await createWindow();app.on("activate",()=>{if(BrowserWindow.getAllWindows().length===0)void createWindow();});
 });
 app.on("window-all-closed",()=>{if(process.platform!=="darwin")app.quit();});
