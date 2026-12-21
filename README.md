@@ -9,13 +9,14 @@ Dream Home Game 的游戏美术资产与生产规范仓库。
 - 美术基准：Style Reference 01（用户提供的卡通森林场景参考图）
 - 空间视角：Oblique
 - 游戏渲染：Sprite
-- 资产生产：AI 生成 + 程序化处理；必要时允许人工绘制或矢量制作
+- 资产生产：AI 生成 + 程序化处理
 - 运行时表现：Sprite 组合、深度排序、Shader 调色
 
 ## 文档入口
 
 - [资产管理规范与使用说明](docs/ASSET_MANAGEMENT.md)
 - [美术风格指南](docs/ART_STYLE_GUIDE.md)
+- [固定资产生成提示词](docs/ART_ASSET_GENERATION_PROMPT.md)
 - [Shader 遮罩与部件规范](docs/SHADER_MASK_SPEC.md)
 - [资产目录](assets/)
 
@@ -32,4 +33,4 @@ Dream Home Game 的游戏美术资产与生产规范仓库。
 
 `inbox` → `working` → `review` → `approved` → `deprecated`
 
-只有 `approved` 目录中的资源允许进入游戏正式构建。
+只有 `approved/` 中的资源允许进入游戏正式构建。
