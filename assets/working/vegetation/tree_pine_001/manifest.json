@@ -1,0 +1,43 @@
+{
+  "assetId": "tree_pine_001",
+  "version": "0.1.0",
+  "status": "working",
+  "category": "vegetation",
+  "type": "pine_tree",
+  "styleReference": "style-reference-01",
+  "projection": "oblique",
+  "source": {
+    "kind": "procedural_vector_prototype",
+    "note": "Hand-authored editable SVG prototype; not AI-generated and not approved production art."
+  },
+  "components": {
+    "foliage": "source/foliage.svg",
+    "trunk": "source/trunk.svg",
+    "mask": "source/mask.svg"
+  },
+  "canvas": {
+    "width": 512,
+    "height": 512
+  },
+  "anchor": {
+    "x": 0.5,
+    "y": 0.95
+  },
+  "footprint": {
+    "width": 1.1,
+    "depth": 1.1
+  },
+  "shader": {
+    "maskSpec": "rgb-region-mask-v1",
+    "channels": {
+      "R": "foliage",
+      "G": "wood",
+      "B": "accent",
+      "A": "coverage"
+    }
+  },
+  "review": {
+    "visual": "pending",
+    "technical": "pending"
+  }
+}
