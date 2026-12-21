@@ -1,0 +1,12 @@
+{
+  "name": "dream-home-game",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.18.0",
+  "scripts": {
+    "studio:dev": "pnpm --filter @dream-home/studio dev",
+    "studio:build": "pnpm --filter @dream-home/studio build",
+    "studio:typecheck": "pnpm --filter @dream-home/studio typecheck",
+    "test": "pnpm -r --if-present test"
+  }
+}
