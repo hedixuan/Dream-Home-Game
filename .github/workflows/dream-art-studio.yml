@@ -1,0 +1,30 @@
+name: Dream Art Studio CI
+on:
+  push:
+    paths:
+      - "apps/dream-art-studio/**"
+      - "pnpm-workspace.yaml"
+      - "package.json"
+      - ".github/workflows/dream-art-studio.yml"
+  pull_request:
+    paths:
+      - "apps/dream-art-studio/**"
+      - "pnpm-workspace.yaml"
+      - "package.json"
+      - ".github/workflows/dream-art-studio.yml"
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.18.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm --filter @dream-art-studio/desktop typecheck
+      - run: pnpm --filter @dream-art-studio/desktop build:renderer
+      - run: pnpm --filter @dream-art-studio/desktop build:electron
